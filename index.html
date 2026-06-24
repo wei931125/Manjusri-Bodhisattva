@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文殊菩薩</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #efe4da;
+            --text: #472b22;
+            --muted: #6f4335;
+            --frame-dark: #3b231b;
+            --radius: 28px;
+            --max-width: 980px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+            line-height: 1.9;
+            letter-spacing: 0.01em;
+        }
+
+        .page {
+            width: min(100%, calc(var(--max-width) + 48px));
+            margin: 0 auto;
+            padding: 32px 24px 56px;
+        }
+
+        .hero {
+            display: grid;
+            gap: 28px;
+            justify-items: center;
+            text-align: center;
+        }
+
+        .painting-frame {
+            display: inline-block;
+            padding: 28px;
+            background-color: #fffcf8;
+            border: 15px solid var(--frame-dark);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+                inset 0 8px 16px rgba(0, 0, 0, 0.08),
+                0 32px 60px rgba(30, 20, 18, 0.22);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .painting-frame:hover {
+            transform: translateY(-8px);
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+                inset 0 8px 20px rgba(0, 0, 0, 0.11),
+                0 40px 72px rgba(30, 20, 18, 0.28);
+        }
+
+        .hero img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-title {
+            margin: 0;
+            font-family: "PMingLiU", "MingLiU", "Songti SC", serif;
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            letter-spacing: 0.18em;
+            font-weight: 700;
+            color: #5a271f;
+        }
+
+        .hero-subtitle {
+            margin: 0;
+            font-size: 1.05rem;
+            color: #7c553b;
+        }
+
+        .info-panel {
+            margin-top: 38px;
+            padding: 28px 32px;
+            border-radius: var(--radius);
+            background: rgba(240, 233, 227, 0.96);
+            box-shadow: 0 18px 36px rgba(30, 20, 18, 0.1);
+        }
+
+        .info-panel h2,
+        .analysis h2,
+        .summary h2 {
+            margin: 0 0 18px;
+            font-size: clamp(1.55rem, 2.7vw, 1.9rem);
+            letter-spacing: 0.08em;
+            color: #5a2d22;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #3d3027;
+        }
+
+        .info-table td {
+            padding: 14px 0;
+            vertical-align: top;
+            border: none;
+        }
+
+        .info-table td:first-child {
+            width: 38%;
+            font-weight: 700;
+            color: #5b4d40;
+        }
+
+        .info-table td:last-child {
+            color: #4c3f35;
+        }
+
+        .analysis {
+            margin-top: 36px;
+            display: grid;
+            gap: 30px;
+        }
+
+        .analysis-block {
+            padding: 28px 28px 24px;
+            border-radius: var(--radius);
+            background: rgba(240, 233, 227, 0.96);
+            box-shadow: 0 18px 35px rgba(30, 20, 18, 0.08);
+        }
+
+        .analysis-block .tag {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: #4d2015;
+            color: rgba(240, 233, 227, 0.96);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .analysis-block p {
+            margin: 0 0 18px;
+            color: #3f3430;
+            text-align: justify;
+            text-indent: 1.5em;
+        }
+
+        .analysis-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary {
+            margin-top: 36px;
+            padding: 28px 32px;
+            border-radius: var(--radius);
+            background: rgba(242, 234, 228, 0.96);
+            border-left: 6px solid #9f5e4a;
+        }
+
+        blockquote {
+            margin: 0;
+            color: #3f3330;
+            font-size: 1.05rem;
+            line-height: 1.95;
+        }
+
+        blockquote p {
+            margin: 0;
+            text-indent: 1.5em;
+        }
+
+        @media (max-width: 720px) {
+            .page {
+                padding: 24px 18px 42px;
+            }
+
+            .hero img {
+                border-radius: 22px;
+            }
+
+            .info-panel,
+            .analysis-block,
+            .summary {
+                padding: 24px 20px;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .info-table td {
+                display: block;
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .info-table td:first-child {
+                padding-bottom: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="painting-frame">
+                <img src="文殊菩薩.png" alt="文殊菩薩 繪畫作品展示圖">
+            </div>
+            <div>
+                <h1 class="hero-title">文殊菩薩</h1>
+                <p class="hero-subtitle">作者：夏荊山 / 設色絹本</p>
+            </div>
+        </section>
+
+        <section class="info-panel" aria-labelledby="info-heading">
+            <h2 id="info-heading">作品資訊</h2>
+            <table class="info-table">
+                <tr>
+                    <td>作品名：</td>
+                    <td>文殊菩薩</td>
+                </tr>
+                <tr>
+                    <td>物件類型：</td>
+                    <td>繪畫</td>
+                </tr>
+                <tr>
+                    <td>作者：</td>
+                    <td>夏荊山</td>
+                </tr>
+                <tr>
+                    <td>媒體形式：</td>
+                    <td>設色絹本</td>
+                </tr>
+                <tr>
+                    <td>尺寸(cm)：</td>
+                    <td>194.5x78cm</td>
+                </tr>
+                <tr>
+                    <td>創作年代：</td>
+                    <td>2012</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="analysis" aria-labelledby="analysis-heading">
+            <h2 id="analysis-heading">深度解析</h2>
+
+            <article class="analysis-block" aria-labelledby="people-label">
+                <span id="people-label" class="tag">人物</span>
+                <p>畫中的文殊菩薩持劍以斬除一切煩惱無明，並持書卷象徵無上智慧。文殊菩薩雖具備無上智慧，卻以純真無邪的「童子像」顯現，並安然乘坐於威猛的青獅之上。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="brushwork-label">
+                <span id="brushwork-label" class="tag">時代背景</span>
+                <p>畫面的左下角配置了善財童子，右下角配置了于闐王作為眷屬，這兩者的組合是源自於唐代「五臺山文殊菩薩化現」的民間信仰故事。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="composition-label">
+                <span id="composition-label" class="tag">構圖</span>
+                <p>這幅畫中「乘坐青獅的童子像」造像體系，並非源自一般的顯教，而是嚴格根據「唐密儀軌」來繪製。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="philosophy-label">
+                <span id="philosophy-label" class="tag">哲理與態度體現</span>
+                <p>俗世的苦痛多源於「無明」（無知與執念），而文殊菩薩手中的慧劍，正是夏老師心中那把能「超脫俗事苦痛」的信仰之劍。夏老師深信生命的終極目標是解脫，他將這份能斬斷煩惱的無上智慧具象化，期盼觀畫者能藉由凝視菩薩的莊嚴法相，獲得心靈的平靜，並在精神上得到真正的解脫。這正是他「利他」悲願的極致展現。</p>
+                <p>佛像的繪製極度講究儀軌，容不得絲毫馬虎。夏老師沒有隨意發揮，而是深入考究唐代密宗的經典法度。這種對傳統正宗佛教藝術的嚴格遵循，完美體現了他「不動如山」的定力；而將艱澀的密宗儀軌化為筆下精細的畫作，更是他將信仰落實於日常、徹底實踐「知行合一」踏實修行的過程。</p>
+                <p>夏老師巧妙地將高深的唐密儀軌，與世俗大眾熟悉的「五臺山傳說」結合在一起。他打破了宗教高高在上的界線，用民間故事作為溝通語彙（互為主體）。透過這些帶有故事感的神明眷屬，夏老師展現了溫潤的「入世關懷」，讓深奧的佛法變得親切，進而撫慰常人的焦慮，喚起大眾向善的共鳴。</p>
+                <p>真正的「大智」往往表現為最純粹的「若愚」。童子的純淨無染，呼應了夏老師「放下即是享受」的哲理——當心靈清淨到如同童子一般，不執著於世俗物欲，便能與萬物（如座下青獅）和諧交感。</p>
+            </article>
+        </section>
+
+        <section class="summary" aria-labelledby="summary-heading">
+            <h2 id="summary-heading">簡言</h2>
+            <blockquote>
+                <p>在《文殊菩薩》這幅畫前，夏老師彷彿化身為那位持劍的智者。他以筆墨為鋒，以慈悲為卷，在嚴謹的法度與溫暖的民間傳說中，為我們指引了一條通往清淨與解脫的明路。</p>
+            </blockquote>
+        </section>
+    </main>
+</body>
+</html>
